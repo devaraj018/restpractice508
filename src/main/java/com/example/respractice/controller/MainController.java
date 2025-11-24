@@ -2,7 +2,10 @@ package com.example.respractice.controller;
 
 import com.example.respractice.service.ApiPractice;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -15,4 +18,16 @@ public class MainController {
         return apiPractice.getHelloWorld();
     }
 
+    @GetMapping("/add")
+    public ResponseEntity<String>  sumOfTwoNums(@RequestParam int a,@RequestParam int b)
+    {
+        int res=apiPractice.sumOfTwoNums(a,b);
+        return ResponseEntity.ok("Sum of a and b is equal to "+res);
+    }
+
+    @GetMapping("/hello/{name}")
+    public ResponseEntity<String> greetName(@PathVariable String name)
+    {
+        return ResponseEntity.ok(apiPractice.greetName(name));
+    }
 }
