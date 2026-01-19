@@ -3,10 +3,7 @@ package com.example.respractice.service;
 import com.example.respractice.repository.UserRepository;
 import com.example.respractice.entity.User;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 public class  ApiPracticeimpl  implements ApiPractice{
@@ -32,4 +29,15 @@ public class  ApiPracticeimpl  implements ApiPractice{
     public User getUser(long id) {
         return userRepository.findById(id).orElse(null);
     }
+    //8.Create a DELETE /users/{id}
+    @Override
+    public boolean  deleteUserById(long id) {
+        if(userRepository.existsById(id))
+        {
+            userRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+
 }
